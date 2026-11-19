@@ -1,7 +1,7 @@
 <!-- Информация пользователя-->
-<a asp-controller="Cart" asp-action="Index" class="navbar-text ms-auto text-white text-decoration-none">
-    @await Component.InvokeAsync("Cart")
-</a>
+<form asp-controller="Account" asp-action="Logout" method="post" class="m-0 d-inline">
+    <button type="submit" class="btn btn-link nav-link p-0">Logout</button>
+</form>
 
 <div class="dropdown ms-4">
     <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">

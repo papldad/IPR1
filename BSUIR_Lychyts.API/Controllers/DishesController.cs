@@ -1,6 +1,7 @@
 using BSUIR_Lychyts.API.Services;
 using BSUIR_Lychyts.Domain.Entities;
 using BSUIR_Lychyts.Domain.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BSUIR_Lychyts.API.Controllers
@@ -26,6 +27,7 @@ namespace BSUIR_Lychyts.API.Controllers
 
         // GET: api/Dishes/5
         [HttpGet("{id}")]
+        [Authorize(Policy = "admin")]
         public async Task<ActionResult<ResponseData<Dish>>> GetDish(int id)
         {
             var result = await _productService.GetProductByIdAsync(id);

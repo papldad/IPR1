@@ -1,7 +1,9 @@
 using BSUIR_Lychyts.UI.Models;
 using BSUIR_Lychyts.UI.Services.CategoryService;
 using BSUIR_Lychyts.UI.Services.ProductService;
-using BSUIR_Lychyts.UI.Services.FileService;  
+using BSUIR_Lychyts.UI.Services.FileService;
+using BSUIR_Lychyts.UI.HelperClasses;
+using BSUIR_Lychyts.UI.Services.Authentication;
 using Microsoft.EntityFrameworkCore;
 
 namespace BSUIR_Lychyts.UI.Extensions
@@ -27,6 +29,12 @@ namespace BSUIR_Lychyts.UI.Extensions
             {
                 opt.BaseAddress = new Uri($"{uriData.ApiUri}Files/");
             });
+            builder.Services.Configure<KeycloakData>(builder.Configuration.GetSection("Keycloak"));
+            builder.Services.AddHttpClient<ITokenAccessor, KeycloakTokenAccessor>();
+            builder.Services.AddHttpClient<IAuthService, KeycloakAuthService>();
+
+
+
         }
     }
 }
