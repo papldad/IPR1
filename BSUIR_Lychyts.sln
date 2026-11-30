@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BSUIR_Lychyts.Domain", "BSU
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BSUIR_Lychyts.API", "BSUIR_Lychyts.API\BSUIR_Lychyts.API.csproj", "{3EF011F2-988D-4A7F-8907-9DD6E3ED9069}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BSUIR_Lychyts.Blazor", "BSUIR_Lychyts.Blazor\BSUIR_Lychyts.Blazor.csproj", "{DDBF2042-A235-4858-9CAC-F5CD8AFE72D2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{3EF011F2-988D-4A7F-8907-9DD6E3ED9069}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3EF011F2-988D-4A7F-8907-9DD6E3ED9069}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3EF011F2-988D-4A7F-8907-9DD6E3ED9069}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DDBF2042-A235-4858-9CAC-F5CD8AFE72D2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DDBF2042-A235-4858-9CAC-F5CD8AFE72D2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DDBF2042-A235-4858-9CAC-F5CD8AFE72D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DDBF2042-A235-4858-9CAC-F5CD8AFE72D2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

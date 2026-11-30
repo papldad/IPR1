@@ -1,0 +1,36 @@
+@rendermode InteractiveServer
+@implements IDisposable
+
+@if (DataService != null)
+{
+    @if (!DataService.Success)
+    {
+        <p class="text-danger">@DataService.ErrorMessage</p>
+    }
+    <ul class="list-group mb-3">
+        @foreach (var dish in DataService.Dishes)
+        {
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                @dish.Name
+                <button class="btn btn-sm btn-outline-primary" @onclick="@(() => DishSelected.InvokeAsync(dish.Id))">
+                    Подробно
+                </button>
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    [CascadingParameter] public IDataService? DataService { get; set; }
+    [Parameter] public EventCallback<int> DishSelected { get; set; }
+
+    protected override void OnInitialized()
+    {
+        if (DataService != null) DataService.DataLoaded += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        if (DataService != null) DataService.DataLoaded -= StateHasChanged;
+    }
+}

@@ -1,0 +1,44 @@
+@rendermode InteractiveServer
+@implements IDisposable
+
+<div class="dropdown mb-3">
+    <button class="btn btn-outline-secondary dropdown-toggle" type="button" @onclick="ToggleMenu">
+        @(DataService?.SelectedCategory?.Name ?? "Все категории")
+    </button>
+    @if (_showMenu && DataService != null)
+    {
+        <ul class="dropdown-menu show" style="display:block;">
+            <li><button class="dropdown-item" @onclick="@(() => FilterData(null))">Все категории</button></li>
+            @foreach (var category in DataService.Categories)
+            {
+                <li><button class="dropdown-item" @onclick="@(() => FilterData(category))">@category.Name</button></li>
+            }
+        </ul>
+    }
+</div>
+
+@code {
+    [CascadingParameter] public IDataService? DataService { get; set; }
+    private bool _showMenu;
+
+    void ToggleMenu() => _showMenu = !_showMenu;
+
+    async Task FilterData(Category? category)
+    {
+        _showMenu = false;
+        if (DataService == null) return;
+        DataService.SelectedCategory = category;
+        DataService.CurrentPage = 1;
+        await DataService.GetProductListAsync();
+    }
+
+    protected override void OnInitialized()
+    {
+        if (DataService != null) DataService.DataLoaded += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        if (DataService != null) DataService.DataLoaded -= StateHasChanged;
+    }
+}

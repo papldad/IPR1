@@ -1,0 +1,38 @@
+@rendermode InteractiveServer
+@implements IDisposable
+
+@if (DataService != null && DataService.TotalPages > 1)
+{
+    <nav>
+        <ul class="pagination">
+            @for (int i = 1; i <= DataService.TotalPages; i++)
+            {
+                var pageNumber = i;
+                <li class="page-item @(pageNumber == DataService.CurrentPage ? "active" : "")">
+                    <button class="page-link" @onclick="@(() => GoToPage(pageNumber))">@(pageNumber)</button>
+                </li>
+            }
+        </ul>
+    </nav>
+}
+
+@code {
+    [CascadingParameter] public IDataService? DataService { get; set; }
+
+    async Task GoToPage(int page)
+    {
+        if (DataService == null) return;
+        DataService.CurrentPage = page;
+        await DataService.GetProductListAsync();
+    }
+
+    protected override void OnInitialized()
+    {
+        if (DataService != null) DataService.DataLoaded += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        if (DataService != null) DataService.DataLoaded -= StateHasChanged;
+    }
+}

@@ -1,0 +1,16 @@
+@if (SelectedDish != null)
+{
+    <div class="card mt-3">
+        <div class="card-body">
+            <h5 class="card-title">@SelectedDish.Name</h5>
+            <img src="@SelectedDish.Image" alt="@SelectedDish.Name" style="max-width:200px;" class="mb-2" />
+            <p class="card-text">@SelectedDish.Description</p>
+            <p class="card-text"><strong>Калории:</strong> @SelectedDish.Calories</p>
+            <p class="card-text"><strong>Категория:</strong> @SelectedDish.Category?.Name</p>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public Dish? SelectedDish { get; set; }
+}

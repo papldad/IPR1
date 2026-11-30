@@ -1,0 +1,31 @@
+@page "/catalog"
+@attribute [StreamRendering(true)]
+@rendermode InteractiveServer
+@using BSUIR_Lychyts.Blazor.Components.Catalog
+
+<PageTitle>Каталог</PageTitle>
+
+<h1>Каталог</h1>
+
+<CascadingValue Value="@DataService">
+    <CategorySelector />
+    <ProductList DishSelected="@FindDish" />
+    <Pager />
+    <ProductDetails SelectedDish="@SelectedDish" />
+</CascadingValue>
+
+@code {
+    [Inject] public IDataService DataService { get; set; } = default!;
+    public Dish? SelectedDish { get; set; }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        await DataService.GetCategoryListAsync();
+        await DataService.GetProductListAsync();
+    }
+
+    public void FindDish(int id)
+    {
+        SelectedDish = DataService.Dishes.First(d => d.Id == id);
+    }
+}
